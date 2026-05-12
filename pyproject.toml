@@ -1,0 +1,17 @@
+[project]
+name = "chatbot"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.136.1",
+    "langchain>=1.2.15",
+    "langchain-community>=0.4.1",
+    "langchain-ollama>=1.1.0",
+    "pydantic>=2.13.3",
+    "requests>=2.33.1",
+    "streamlit>=1.57.0",
+    "uvicorn>=0.46.0",
+    "websocket-client>=1.9.0",
+]
