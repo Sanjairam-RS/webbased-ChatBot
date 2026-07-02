@@ -2,6 +2,7 @@ from fastapi  import FastAPI ,WebSocket
 from pydantic import BaseModel 
 from chatbot import *
 from chatwithmemory import run_llm
+from rag import webscrape
 import random
 app = FastAPI()
 class prompt(BaseModel):
@@ -50,3 +51,11 @@ async def web_endpoint(websocket : WebSocket):
 @app.get("/hellopostman")
 def postman():
         return random.randint(1,100)
+@app.websocket("/chatwithwebsearch")
+async def chatwithwebscraper(websocket : WebSocket) :
+        await websocket.accept()
+        while True: 
+                prompt = await websocket.receive_text()
+                response = webscrape(prompt)
+                await websocket.send_text(response)
+

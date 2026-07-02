@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LLAMA Chat (UI Only)</title>
+
+  <style>
+    body {
+      background: #0a0c0f;
+      color: #d4dbe8;
+      font-family: monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    #chat {
+      width: 90%;
+      max-width: 700px;
+      height: 70vh;
+      overflow-y: auto;
+      border: 1px solid #222;
+      padding: 16px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .msg {
+      margin: 10px 0;
+    }
+
+    .user {
+      text-align: right;
+      color: #00e5c3;
+    }
+
+    .bot {
+      text-align: left;
+      color: #2a6ef4;
+    }
+
+    #inputRow {
+      display: flex;
+      width: 90%;
+      max-width: 700px;
+      gap: 10px;
+    }
+
+    input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #333;
+      background: #111;
+      color: #fff;
+    }
+
+    button {
+      padding: 10px 16px;
+      background: #2a6ef4;
+      border: none;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>🦙 LLAMA Chat (UI only)</h2>
+
+<div id="chat"></div>
+
+<div id="inputRow">
+  <input id="input" placeholder="Type message..." />
+  <button onclick="send()">Send</button>
+</div>
+
+<script>
+function send() {
+  const input = document.getElementById("input");
+  const chat = document.getElementById("chat");
+
+  const msg = input.value.trim();
+  if (!msg) return;
+
+  // show user msg
+  chat.innerHTML += `<div class="msg user">${msg}</div>`;
+
+  // fake bot response
+  setTimeout(() => {
+    chat.innerHTML += `<div class="msg bot">AI: ${msg}</div>`;
+    chat.scrollTop = chat.scrollHeight;
+  }, 500);
+
+  input.value = "";
+}
+</script>
+
+</body>
+</html>

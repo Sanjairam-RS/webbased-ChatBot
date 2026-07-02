@@ -2,9 +2,7 @@ from langchain_ollama import OllamaLLM
 from langchain_core.prompts import ChatPromptTemplate , MessagesPlaceholder
 from langchain_core.runnables.history import RunnableWithMessageHistory 
 from langchain_community.chat_message_histories import ChatMessageHistory 
-#import pyttsx3 
 
-#engine = pyttsx3.init(driverName=)
 
 model = OllamaLLM(model= "llama3.2")
 
