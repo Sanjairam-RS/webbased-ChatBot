@@ -2,6 +2,8 @@ from  langchain_ollama import ChatOllama
 from langchain_community.tools import DuckDuckGoSearchRun 
 from langchain.agents import create_agent 
 from langchain_core.prompts  import ChatPromptTemplate
+from langchain_core.utils.uuid import uuid7
+from langgraph.checkpoint.memory  import InMemorySaver 
 import os
 from dotenv import load_dotenv 
 from langfuse.callback import CallbackHandler
@@ -33,21 +35,25 @@ Rules:
 6. Mention the source names when available.
 7. Do not invent facts that are not present in the tool output.
 """
+search = DuckDuckGoSearchRun()
+    
+agent = create_agent(model = llm , tools= [search], system_prompt=system_prompt , checkpointer = InMemorySaver()  )
+
+thread_id = str(uuid7())
+
 def webscrape(user_prompt : prompt ):
 
-    search = DuckDuckGoSearchRun()
-
     
-
-    agent = create_agent(model = llm , tools= [search], system_prompt=system_prompt )
-
     user_prompt = user_prompt.strip()
 
     response = agent.invoke({
         "messages": [("user", user_prompt)]
     },
-        config = {
-            "callbacks" :[langfuse_handler]
+        config = 
+            {
+               "callbacks" :[langfuse_handler],
+             "configurable": {"thread_id" : thread_id }
+        
         }
     )
     return response["messages"][-1].content 
