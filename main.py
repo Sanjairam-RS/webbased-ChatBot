@@ -2,7 +2,7 @@ from fastapi  import FastAPI ,WebSocket
 from pydantic import BaseModel 
 from chatbot import *
 from chatwithmemory import run_llm
-from rag import webscrape
+from Webscrape import webscrape
 import random
 app = FastAPI()
 class prompt(BaseModel):

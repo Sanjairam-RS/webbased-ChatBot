@@ -2,7 +2,7 @@ from langchain_ollama import OllamaLLM
 from langchain_core.prompts import ChatPromptTemplate , MessagesPlaceholder
 from langchain_core.runnables.history import RunnableWithMessageHistory 
 from langchain_community.chat_message_histories import ChatMessageHistory 
-from rag import webscrape
+from Webscrape import webscrape
 
 
 model = OllamaLLM(model= "llama3.2")

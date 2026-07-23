@@ -13,6 +13,3 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-print(repr(os.getenv("LANGFUSE_BASE_URL")))
-print(repr(os.getenv("LANGFUSE_PUBLIC_KEY")))
-print(repr(os.getenv("LANGFUSE_SECRET_KEY")))
