@@ -5,6 +5,7 @@ from langchain_core.prompts  import ChatPromptTemplate
 from langchain_core.utils.uuid import uuid7
 from langgraph.checkpoint.memory  import InMemorySaver 
 import os
+from datetime import datetime 
 from dotenv import load_dotenv 
 from langfuse.callback import CallbackHandler
 from schemas import prompt
@@ -22,11 +23,12 @@ print(langfuse_handler.auth_check())
 
 llm = ChatOllama(model="qwen3:8b")
  
-system_prompt = """
+system_prompt =  f"""
 You are a web-assisted AI assistant.
  
 Rules:
  ALWAYS QUERRY THE SEARCH TOOL WITH A STRING FORMAT , DO NOT USE JSON FORMATING TO CALL THE TOOL USE STRICT STRING FORMAT  .
+Today's date is {datetime.now().strftime("%Y-%m-%d")}.
 1. When a tool returns information, ALWAYS use that information.
 2. Never ignore tool output.
 3. Only say "I couldn't find relevant information" if the tool returns no results or an empty response.
@@ -37,6 +39,7 @@ Rules:
 
 """
 search = DuckDuckGoSearchRun()
+
     
 agent = create_agent(model = llm , tools= [search], system_prompt=system_prompt , checkpointer = InMemorySaver()  )
 
