@@ -1,7 +1,7 @@
-from  langchain_ollama import ChatOllama 
+ rom  langchain_ollama import ChatOllama 
 from langchain_community.tools import DuckDuckGoSearchRun 
-from langchain.agents import create_agent 
 from langchain_core.prompts  import ChatPromptTemplate
+from langgraph.prebuilt import create_react_agent 
 from langchain_core.utils.uuid import uuid7
 from langgraph.checkpoint.memory  import InMemorySaver 
 import os
@@ -40,7 +40,7 @@ Today's date is {datetime.now().strftime("%Y-%m-%d")}.
 """
 search = DuckDuckGoSearchRun()
 
-    
+tool_list = []
 agent = create_agent(model = llm , tools= [search], system_prompt=system_prompt , checkpointer = InMemorySaver()  )
 
 thread_id = str(uuid7())

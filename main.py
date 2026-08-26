@@ -1,9 +1,11 @@
-from fastapi  import FastAPI ,WebSocket 
+from fastapi  import FastAPI ,WebSocket ,UploadFile ,File , HTTPException 
 from pydantic import BaseModel 
 from chatbot import *
 from chatwithmemory import run_llm
 from Webscrape import webscrape
-import random
+from rag.file_detect import detect_file_type
+from rag.ragpipeline import  ingest_file ,retrieve_documnets
+
 app = FastAPI()
 class prompt(BaseModel):
         prompt :str 
@@ -48,9 +50,7 @@ async def web_endpoint(websocket : WebSocket):
                 print("The cilent says",data)
                 response = f"processed {data}"
                 await websocket.send_text(response)
-@app.get("/hellopostman")
-def postman():
-        return random.randint(1,100)
+
 @app.websocket("/chatwithwebsearch")
 async def chatwithwebscraper(websocket : WebSocket) :
         await websocket.accept()
@@ -59,3 +59,10 @@ async def chatwithwebscraper(websocket : WebSocket) :
                 response = webscrape(prompt)
                 await websocket.send_text(response)
 
+@app.post("/uploadfile"):
+async def upload_file(file : UploadFile = File(...)):
+        file_type = detect_file_type(await file.read())
+        if file_type == "application/pdf":
+            return await ingest_file(file)
+        else:
+            raise HTTPException(status_code=400, detail="Error during file upload may be extension error")
