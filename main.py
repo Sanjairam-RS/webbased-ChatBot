@@ -59,7 +59,7 @@ async def chatwithwebscraper(websocket : WebSocket) :
                 response = webscrape(prompt)
                 await websocket.send_text(response)
 
-@app.post("/uploadfile"):
+@app.post("/uploadfile")
 async def upload_file(file : UploadFile = File(...)):
         file_type = detect_file_type(await file.read())
         if file_type == "application/pdf":

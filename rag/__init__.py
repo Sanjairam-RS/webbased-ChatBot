@@ -18,9 +18,9 @@ content_stream = parser.lazy_parse(blob)
 all_pages = list(content_stream)
 
 # 5. Print a clean, clear verification message
-print(f"✅ Success! Total pages extracted: {len(all_pages)}")
+# print(f"✅ Success! Total pages extracted: {len(all_pages)}")
 
-# 6. Safely inspect specific pages instead of printing all 150 pages at once
-print("\n--- SAMPLE: FIRST 300 CHARACTERS OF PAGE 1 ---")
-print(all_pages[0].page_content[:300])
+# # 6. Safely inspect specific pages instead of printing all 150 pages at once
+# print("\n--- SAMPLE: FIRST 300 CHARACTERS OF PAGE 1 ---")
+# print(all_pages[0].page_content[:300])
  

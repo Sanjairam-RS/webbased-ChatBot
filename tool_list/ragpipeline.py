@@ -5,14 +5,16 @@ from langchain_core.documents import Document
 from langchain_community.document_loaders.parsers.pdf import PyMuPDFParser
 from langchain_core.documents.base import Blob
 from langchain_text_splitters import RecursiveCharacterTextSplitter, RecursiveJsonSplitter
-from langchain_ollama import OllamaEmbeddings
 from langchain_chroma import Chroma
+from langchain_ollama import OllamaEmbeddings
 
 CHROMA_DIR = "./rag/chroma.db"
 COLLECTION_NAME = "documents"
 
-embeddings = OllamaEmbeddings(model="nomic-embed-text")
-
+# embeddings = HuggingFaceEmbeddings(model_name ="BAAI/bge-m3",
+#                                      model_kwargs = {'device' : 'cpu '} ,
+#                                      encode_kwargs = {'normalize_embeddings' : True})
+embeddings = OllamaEmbeddings(model="nomic-embed-text") 
 vector_store = Chroma(
     collection_name=COLLECTION_NAME,
     embedding_function=embeddings,
