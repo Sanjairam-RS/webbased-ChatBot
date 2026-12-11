@@ -8,6 +8,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter, RecursiveJs
 from langchain_chroma import Chroma
 from langchain_ollama import OllamaEmbeddings
 
+
 CHROMA_DIR = "./rag/chroma.db"
 COLLECTION_NAME = "documents"
 
@@ -34,27 +35,20 @@ async def ingest_file(file: UploadFile):
     
     chunks: list[Document] = []
 
-    # ------------------------------------------------------------------
-    # 1. Process JSON Files
-    # ------------------------------------------------------------------
     if filename.endswith(".json"):
         json_data = json.loads(file_bytes.decode("utf-8"))
         # Splitting JSON while keeping structural integrity
         json_chunks = json_splitter.split_json(json_data)
         
-        # Convert dictionary chunks to LangChain Document objects
         chunks = [
             Document(
                 page_content=json.dumps(chunk),
                 metadata={"source": file.filename, "type": "json"}
             )
             for chunk in json_chunks
-        ]
+    ]
         pages_count = 1
 
-    # ------------------------------------------------------------------
-    # 2. Process Plain Text Files (.txt, .md)
-    # ------------------------------------------------------------------
     elif filename.endswith((".txt", ".md")):
         text_content = file_bytes.decode("utf-8")
         doc = Document(
@@ -63,10 +57,6 @@ async def ingest_file(file: UploadFile):
         )
         chunks = text_splitter.split_documents([doc])
         pages_count = 1
-
-    # ------------------------------------------------------------------
-    # 3. Process PDF Documents
-    # ------------------------------------------------------------------
     else:
         blob = Blob.from_data(data=file_bytes, path=file.filename)
         parser = PyMuPDFParser(mode="page")
@@ -95,7 +85,7 @@ def ingest_text_file(file_path: str):
     
     chunks = text_splitter.split_documents([doc])
     vector_store.add_documents(chunks)
-    print(f"✅ Ingested TXT: {file_path} ({len(chunks)} chunks)")
+    print(f" Ingested TXT: {file_path} ({len(chunks)} chunks)")
 
 
 def ingest_json_file(file_path: str):
@@ -113,4 +103,4 @@ def ingest_json_file(file_path: str):
     vector_store.add_documents(docs)
     print(f"✅ Ingested JSON: {file_path} ({len(docs)} chunks)")
 
-ingest_text_file("/home/user/Langchain_Projects/chatbot/sih dataset /dataset0.txt")
+# ingest_text_file("/home/user/Langchain_Projects/chatbot/sih dataset /dataset0.txt")

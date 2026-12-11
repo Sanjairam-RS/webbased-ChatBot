@@ -7,21 +7,11 @@ from .state import PPTState
 from .rendering.pptx_renderer import create_presentation
 import dotenv
 from langgraph.types import RetryPolicy
-
+from providers import get_llm
 dotenv.load_dotenv()
 
-# llm = ChatNVIDIA(
-#   model= "meta/llama-3.2-90b-vision-instruct",                                          #"nvidia/nemotron-3.5-lightning-30b-a3b",
-#   api_key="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", 
-#   temperature=1,
-#   timeout = 180
-# )
 
-
-llm = ChatOllama(
-    model="qwen3:8b",
-    temperature=0.7,
-)
+llm = get_llm(provider="google", model="gemini-3.5-flash-lite")
 
 planner_prompt = ChatPromptTemplate.from_messages(
     [
@@ -474,10 +464,11 @@ Create the presentation based on this user request:
     ]
 )
 
-planner = planner_prompt | llm.with_structured_output(
-    PresentationPlan
-)
+def build_ppt_graph(state:PPTState):
+    return state
 
+planner = planner_prompt | llm.with_structured_output(
+    PresentationPlan)
 
 def generate_presentation_plan(state: PPTState):
 
@@ -494,17 +485,24 @@ def generate_presentation_plan(state: PPTState):
     print(plan)
 
     inspect_plan(plan)
+    return {"presentation_plan": plan}
+
+def render_presentation(state: PPTState):
+
+    plan = state["presentation_plan"]
 
     output_path = create_presentation(
         plan=plan,
-        output_path="output/skillasesement.pptx",
+        output_path="output3/skillasesement1.pptx",
     )
 
     return {
+        
         "presentation_plan": plan,
         "slide_count": len(plan.slides),
         "output_path": output_path,
     }
+    
 
 
 builder = StateGraph(PPTState)
@@ -515,14 +513,20 @@ builder.add_node(
     retry=RetryPolicy(max_attempts=3, retry_on=(Exception,))
 
 )
+builder.add_node(
+    "render_presentation",
+    render_presentation,)
 
 builder.add_edge(
     START,
     "generate_presentation_plan",
 )
-
 builder.add_edge(
     "generate_presentation_plan",
+    "render_presentation",
+)
+builder.add_edge(
+    "render_presentation",
     END,
 )
 
@@ -621,4 +625,4 @@ if __name__ == "__main__":
     print("PPTX GENERATED")
     print("==============================")
 
-    print(result["output_path"])
+    # print(result["output_path"])

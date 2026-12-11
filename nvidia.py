@@ -1,7 +1,7 @@
-from langfuse.openai import OpenAI
+
 import os
 from dotenv import load_dotenv
-from tool_list.tool_list  import tools
+from tool_list.tool_list  import tools_defined
 from schemas import prompt 
 
 from langchain_core.utils.function_calling import convert_to_openai_tool 
@@ -36,10 +36,11 @@ async def health_check():
     return {"status": "ok", "message": "FastAPI connected to Expo!"}
 
 client = AsyncOpenAI(
-    api_key=os.environ.get("NVIDIA_API_KEY"),
-    base_url="https://integrate.api.nvidia.com/v1",
+    api_key=os.environ.get("GEMINI_API_KEY"),
+
+    base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
 )
-MODEL = "meta/llama-3.3-70b-instruct"
+MODEL = "gemini-3.8-flash"
 
 
 

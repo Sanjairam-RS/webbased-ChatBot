@@ -3,7 +3,7 @@ from langchain_ollama import OllamaEmbeddings
 from langchain_chroma import Chroma
 from langchain_ollama import OllamaEmbeddings
 from langchain_huggingface import HuggingFaceEmbeddings 
-
+from langchain_core.tools  import tool
 CHROMA_DIR = "./rag/chroma.db"
 COLLECTION_NAME = "documents"
 
@@ -29,6 +29,10 @@ def build_context(documents: list[Document]) -> str:
     )
 
 async def retrieve_documents(query: str, k: int = 3) -> str:
+    """
+    Search the document knowledge base and return
+    the most relevant context for answering the user's question.
+    """
     retriever = vector_store.as_retriever(
         search_type="similarity",
         search_kwargs={"k": k}

@@ -1,5 +1,8 @@
 from langchain.tools import tool 
-from .ragpipeline import retrieve_documents
+from rag.retrival import retrieve_documents
+from src.ppt_agent.agent import ppt_agent
+from src.ppt_agent.PPT_tool import create_presentation
+from langchain_community.tools import DuckDuckGoSearchRun
 
 @tool
 async def rag_using_pdf_tool(query :str , k :int=3) -> str:
@@ -7,6 +10,7 @@ async def rag_using_pdf_tool(query :str , k :int=3) -> str:
     ingested documents. Use this for domain-specific questions about content
     you already have indexed. Does NOT have live/current information."""
     match_docs = await  retrieve_documents(query=query, k=k)
+    return match_docs
 
 @tool
 async def web_search_tool(querry : str) -> str:
@@ -15,4 +19,6 @@ async def web_search_tool(querry : str) -> str:
     search = DuckDuckGoSearchRun()
     return await search.ainvoke(querry)
 
-tools = [rag_using_pdf_tool, web_search_tool]
+
+
+tools_defined = [rag_using_pdf_tool, web_search_tool, create_presentation]
